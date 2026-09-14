@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contacts - Contact Desk</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="section-title-row">
+        <h1 style="font-size:1.6rem;">Contact records</h1>
+        <a class="btn btn-primary btn-small" href="contact.html">New contact request</a>
+      </div>
+      <p class="muted" id="contacts-scope-note"></p>
+
+      <div class="toolbar mt-2">
+        <input type="search" id="search-input" placeholder="Search by name, email, or subject">
+        <select id="status-filter" aria-label="Filter by status">
+          <option value="all">All statuses</option>
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+        <select id="category-filter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+        </select>
+        <button type="button" class="btn btn-secondary btn-small" id="clear-filters-btn">Clear filters</button>
+      </div>
+
+      <div id="contacts-empty-state" class="empty-state" style="display:none;">
+        <h3>No contact records match your search</h3>
+        <p>Try a different search term or clear your filters.</p>
+      </div>
+
+      <div id="table-wrap"></div>
+      <div id="record-cards-wrap" class="record-cards"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<!-- Edit modal -->
+<div class="modal-overlay" id="edit-modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <h3 id="edit-modal-title">Edit contact record</h3>
+    <form id="edit-contact-form" novalidate>
+
+      <div class="field">
+        <label for="edit-name">Full name</label>
+        <input type="text" id="edit-name" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-contact-email">Email address</label>
+        <input type="email" id="edit-contact-email" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-phone">Phone number</label>
+        <input type="tel" id="edit-phone" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-category">Category</label>
+        <select id="edit-category">
+          <option value="General">General inquiry</option>
+          <option value="Support">Technical support</option>
+          <option value="Feedback">Feedback</option>
+          <option value="Billing">Billing</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+
+      <div class="field" id="edit-status-field">
+        <label for="edit-status">Status</label>
+        <select id="edit-status">
+          <option value="Pending">Pending</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Resolved">Resolved</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="edit-subject">Subject</label>
+        <input type="text" id="edit-subject" required>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="edit-message">Message</label>
+        <textarea id="edit-message" required></textarea>
+        <p class="error-message" role="alert"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary" id="edit-cancel-btn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Delete confirmation modal -->
+<div class="modal-overlay" id="delete-modal-overlay">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="delete-modal-title">
+    <h3 id="delete-modal-title">Delete this contact record?</h3>
+    <p>This will permanently remove the record from LocalStorage. This action cannot be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-secondary" id="delete-cancel-btn">Cancel</button>
+      <button type="button" class="btn btn-danger" id="delete-confirm-btn">Delete record</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("contacts");
+  renderFooter();
+</script>
+<script src="js/contacts.js"></script>
+</body>
+</html>

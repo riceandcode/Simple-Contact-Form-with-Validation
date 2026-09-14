@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Desk - Simple Contact Form with Validation</title>
+<meta name="description" content="A client-side contact form project with validation, record management, search and filtering, and a dashboard.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="container">
+      <p class="eyebrow">Frontend student project</p>
+      <h1>Contact Desk</h1>
+      <p class="lead">Submit your questions, feedback, or requests through a validated contact form, then track their status from a personal dashboard. Everything runs in your browser: there is no server and no database behind this site.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="contact.html">Fill out the contact form</a>
+        <a class="btn btn-secondary" href="register.html">Create an account</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <h2>What you can do here</h2>
+      <p class="muted" style="max-width: 60ch;">This project demonstrates a complete contact management workflow built only with HTML, CSS, and vanilla JavaScript. Every record you create is stored in your browser's LocalStorage.</p>
+      <ul class="feature-list mt-2">
+        <li>Submit a validated contact form</li>
+        <li>Create an account and log in</li>
+        <li>View and edit your profile</li>
+        <li>Track the status of your submissions</li>
+        <li>Search and filter contact records</li>
+        <li>Edit or delete records you own</li>
+        <li>See real statistics on your dashboard</li>
+        <li>Read the privacy policy and terms</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Submit</h3>
+          <p>Fill in your name, contact details, and message. Validation checks each field before anything is saved.</p>
+        </div>
+        <div class="card">
+          <h3>2. Track</h3>
+          <p>Every submission starts as Pending. Follow its progress through In Progress to Resolved from the Contacts page.</p>
+        </div>
+        <div class="card">
+          <h3>3. Manage</h3>
+          <p>Search, filter, edit, or remove records at any time. Deletions always ask for confirmation first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card">
+        <h3>How your data is stored</h3>
+        <p>This project has no backend. Accounts, profiles, and contact records are all kept in your browser's LocalStorage, which means the data stays on this device and is not sent anywhere. Clearing your browser data will remove it. Read the <a href="privacy.html">Privacy Policy</a> for the full explanation.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("index");
+  renderFooter();
+</script>
+</body>
+</html>

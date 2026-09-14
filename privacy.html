@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy - Contact Desk</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="card form-wide legal">
+        <h1 style="font-size:1.6rem;">Privacy Policy</h1>
+        <p class="updated-note">This policy describes a frontend-only student project. It is written to be clear about the technical limitations of a project with no server.</p>
+
+        <h2>What information this website collects</h2>
+        <p>When you use Contact Desk, you may enter the following information into forms on this site: your full name, email address, phone number, a password, a subject and message for contact requests, and an optional short profile description.</p>
+
+        <h2>Why this information is collected</h2>
+        <p>This information exists only to demonstrate the features of the project: creating an account, logging in, submitting a contact form, and viewing your own submissions on a dashboard. It is not used for advertising, analytics, or any purpose beyond making the demo functional.</p>
+
+        <h2>How your information is stored</h2>
+        <p>All data you enter is saved using your browser's LocalStorage feature. LocalStorage keeps information on your own device, inside your browser, and Contact Desk does not transmit it to any server, because this project does not have one.</p>
+        <ul>
+          <li>There is no backend database of any kind.</li>
+          <li>No information you enter is sent over the internet by this site.</li>
+          <li>Data stays in the browser and device you used to enter it, and will not appear if you open the site in a different browser or device.</li>
+          <li>Clearing your browser's site data, cache, or LocalStorage will permanently delete everything you have entered.</li>
+        </ul>
+
+        <h2>Password storage</h2>
+        <p>Because this project has no backend, passwords are stored in LocalStorage alongside other account details. This is not a secure way to store passwords and would not be acceptable in a real application. Do not register with a password you use on any other website or service.</p>
+
+        <h2>Your control over your information</h2>
+        <p>You can edit your profile information at any time from the Profile page. You can edit or delete any contact record you created from the Contacts page. You can remove all data at once by clearing your browser's LocalStorage for this site.</p>
+
+        <h2>No third parties</h2>
+        <p>This project does not use cookies for tracking, does not share data with third parties, and does not call any external API or analytics service.</p>
+
+        <h2>Children's privacy</h2>
+        <p>This is an educational demonstration project and is not intended to collect information from children.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>Since this is a student project, this policy may be updated to reflect changes to the demonstration. Continued use of the site after changes means you accept the updated policy.</p>
+
+        <h2>Contact</h2>
+        <p>Questions about this project can be submitted through the <a href="contact.html">Contact form</a> itself.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("privacy");
+  renderFooter();
+</script>
+</body>
+</html>

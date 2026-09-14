@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - Contact Desk</title>
+<meta name="description" content="Submit your questions, feedback, or requests through a validated contact form.">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+  <section class="hero" style="padding-bottom: 1.5rem;">
+    <div class="container">
+      <p class="eyebrow">Get in touch</p>
+      <h1>Contact Us</h1>
+      <p class="lead">Submit your questions, feedback, or requests through a simple validated contact form. Fields are checked as you type, and you will get a confirmation once your message is saved.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="card form-card">
+
+        <div id="contact-success" class="alert alert-success" style="display:none;" role="status"></div>
+
+        <form id="contact-form" novalidate>
+
+          <div class="field">
+            <label for="cf-name">Full name</label>
+            <input type="text" id="cf-name" name="name" autocomplete="name" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-email">Email address</label>
+            <input type="email" id="cf-email" name="email" autocomplete="email" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-phone">Phone number</label>
+            <input type="tel" id="cf-phone" name="phone" autocomplete="tel" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-category">Category</label>
+            <select id="cf-category" name="category">
+              <option value="General">General inquiry</option>
+              <option value="Support">Technical support</option>
+              <option value="Feedback">Feedback</option>
+              <option value="Billing">Billing</option>
+              <option value="Other">Other</option>
+            </select>
+            <p class="hint">Optional: helps route and organize your message.</p>
+          </div>
+
+          <div class="field">
+            <label for="cf-subject">Subject</label>
+            <input type="text" id="cf-subject" name="subject" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="cf-message">Message</label>
+            <textarea id="cf-message" name="message" required></textarea>
+            <p class="hint">At least 10 characters.</p>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Submit message</button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("contact");
+  renderFooter();
+</script>
+<script src="js/contact.js"></script>
+</body>
+</html>

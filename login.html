@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log In - Contact Desk</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="card form-card">
+        <h1 style="font-size:1.6rem;">Log in</h1>
+        <p class="muted">This login is a client-side demonstration only. Do not use a real password you use elsewhere.</p>
+
+        <div class="alert alert-info">
+          Demo administrator account: <strong>admin@contactdesk.local</strong> / <strong>Admin123!</strong>
+        </div>
+
+        <div id="login-error" class="alert alert-error" style="display:none;" role="alert"></div>
+
+        <form id="login-form" novalidate>
+
+          <div class="field">
+            <label for="login-email">Email address</label>
+            <input type="email" id="login-email" name="email" autocomplete="email" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="login-password">Password</label>
+            <input type="password" id="login-password" name="password" autocomplete="current-password" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Log in</button>
+          </div>
+
+          <p class="text-center mt-2">Need an account? <a href="register.html">Register</a></p>
+
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("login");
+  renderFooter();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (isLoggedIn()) {
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    var form = document.getElementById("login-form");
+    var errorAlert = document.getElementById("login-error");
+
+    ["login-email", "login-password"].forEach(clearErrorOnInput);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      errorAlert.style.display = "none";
+
+      var email = document.getElementById("login-email").value;
+      var password = document.getElementById("login-password").value;
+
+      var valid = true;
+      if (isBlank(email) || !validateEmail(email)) {
+        setFieldError("login-email", "Enter a valid email address.");
+        valid = false;
+      } else {
+        clearFieldError("login-email");
+      }
+
+      if (isBlank(password)) {
+        setFieldError("login-password", "Password is required.");
+        valid = false;
+      } else {
+        clearFieldError("login-password");
+      }
+
+      if (!valid) return;
+
+      var user = loginUser(email, password);
+      if (!user) {
+        errorAlert.textContent = "Invalid email or password.";
+        errorAlert.style.display = "block";
+        return;
+      }
+
+      window.location.href = "dashboard.html";
+    });
+  });
+</script>
+</body>
+</html>

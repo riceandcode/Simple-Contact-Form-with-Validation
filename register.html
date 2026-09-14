@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Register - Contact Desk</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div id="site-nav"></div>
+</header>
+
+<main>
+  <section>
+    <div class="container">
+      <div class="card form-card">
+        <h1 style="font-size:1.6rem;">Create an account</h1>
+        <p class="muted">This is a demo account for a frontend-only project. Details are stored in your browser's LocalStorage, not on a server.</p>
+
+        <div id="register-error" class="alert alert-error" style="display:none;" role="alert"></div>
+
+        <form id="register-form" novalidate>
+
+          <div class="field">
+            <label for="reg-name">Full name</label>
+            <input type="text" id="reg-name" name="name" autocomplete="name" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" name="email" autocomplete="email" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-password">Password</label>
+            <input type="password" id="reg-password" name="password" autocomplete="new-password" required>
+            <p class="hint">At least 6 characters.</p>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="field">
+            <label for="reg-confirm">Confirm password</label>
+            <input type="password" id="reg-confirm" name="confirm" autocomplete="new-password" required>
+            <p class="error-message" role="alert"></p>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary btn-block">Create account</button>
+          </div>
+
+          <p class="text-center mt-2">Already have an account? <a href="login.html">Log in</a></p>
+
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div id="site-footer"></div>
+</footer>
+
+<script src="js/app.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  seedDemoAdmin();
+  renderNav("register");
+  renderFooter();
+
+  document.addEventListener("DOMContentLoaded", function () {
+    if (isLoggedIn()) {
+      window.location.href = "dashboard.html";
+      return;
+    }
+
+    var form = document.getElementById("register-form");
+    var errorAlert = document.getElementById("register-error");
+
+    ["reg-name", "reg-email", "reg-password", "reg-confirm"].forEach(clearErrorOnInput);
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      errorAlert.style.display = "none";
+
+      var name = document.getElementById("reg-name").value;
+      var email = document.getElementById("reg-email").value;
+      var password = document.getElementById("reg-password").value;
+      var confirm = document.getElementById("reg-confirm").value;
+
+      var valid = true;
+
+      if (isBlank(name) || name.trim().length < 2) {
+        setFieldError("reg-name", "Enter your full name (at least 2 characters).");
+        valid = false;
+      } else {
+        clearFieldError("reg-name");
+      }
+
+      if (isBlank(email)) {
+        setFieldError("reg-email", "Email address is required.");
+        valid = false;
+      } else if (!validateEmail(email)) {
+        setFieldError("reg-email", "Enter a valid email address.");
+        valid = false;
+      } else if (findUserByEmail(email)) {
+        setFieldError("reg-email", "An account with this email already exists.");
+        valid = false;
+      } else {
+        clearFieldError("reg-email");
+      }
+
+      if (isBlank(password) || password.length < 6) {
+        setFieldError("reg-password", "Password must be at least 6 characters.");
+        valid = false;
+      } else {
+        clearFieldError("reg-password");
+      }
+
+      if (confirm !== password || isBlank(confirm)) {
+        setFieldError("reg-confirm", "Passwords do not match.");
+        valid = false;
+      } else {
+        clearFieldError("reg-confirm");
+      }
+
+      if (!valid) return;
+
+      var user = registerUser({ name: name, email: email, password: password });
+      loginUser(user.email, password);
+      window.location.href = "dashboard.html";
+    });
+  });
+</script>
+</body>
+</html>
